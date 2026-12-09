@@ -1,6 +1,25 @@
 # VISION.md
 
+<!--
+VISION.md records the durable product intent behind the repository. Describe why the project
+exists, what it should become, and the boundaries that should continue to guide it. Current
+repository mechanics, commands, and implementation rules belong in PROJECT_RULES.md.
+
+Keep the top-level sections below in this order. If important vision material does not fit any
+canonical section, add a descriptive third-level heading under "Additional Vision Notes" rather
+than creating another second-level section. Do not hard-code tool, dependency, platform, or
+release versions; point to their authoritative manifests or configuration when relevant.
+
+Follow the "Vision and Project Rules" section of conventions/nova.md: write no counts, leave
+history and shipped roadmap items to git and the changelog, and keep this guide comment under any
+section that has no content yet instead of writing filler.
+-->
+
 ## Purpose
+
+### Origin
+
+<!-- What experience, unmet need, or recurring frustration led to this project? -->
 
 ### Problem Statement
 
@@ -8,9 +27,9 @@ GitHub issues are open to everyone, so project owners end up providing free, tim
 
 ### Target Audience
 
-- **Project owners with GitHub Sponsors** - Maintainers who want support requests reserved for the people funding the work, without moderating issues by hand.
-- **Contributors and collaborators** - People whose valuable work on the project is recognized with support access, no sponsorship required (members, owners, contributors, and collaborators bypass the gate automatically).
-- **Organizations** - Teams running GitHub Sponsors on an organization account who want the same gating on organization-owned repositories (via the `IS_ORGANIZATION` mode).
+- **Project owners with GitHub Sponsors** — Maintainers who want support requests reserved for the people funding the work, without moderating issues by hand.
+- **Contributors and collaborators** — People whose valuable work on the project is recognized with support access, no sponsorship required (members, owners, contributors, and collaborators bypass the gate automatically).
+- **Organizations** — Teams running GitHub Sponsors on an organization account who want the same gating on organization-owned repositories (via the `IS_ORGANIZATION` mode).
 
 ### Value Proposition
 
@@ -18,13 +37,37 @@ Sponsor Gated Support is a GitHub Action that helps project owners and contribut
 
 ## Product Direction
 
-No additional product-direction constraints are currently documented beyond the project purpose and existing capabilities.
+### Principles
+
+<!-- List the durable product beliefs and trade-offs that should guide future decisions. -->
+
+### Scope
+
+<!-- Define the capabilities and responsibilities that belong to this project. Describe durable boundaries rather than a release-specific checklist. -->
+
+### Explicit Non-Goals
+
+<!-- List responsibilities the project intentionally does not accept, with a short rationale for each. -->
 
 ## Product Design
 
-The current capabilities and intended experience are described by the value proposition and key features; domain terminology is defined in the glossary.
+### Core Capabilities
+
+<!-- Describe the major user-facing capabilities and how they work together. -->
+
+### User Experience
+
+<!-- Describe the intended user journey, important interaction expectations, and the experience the project should create. -->
+
+### Domain Model
+
+<!-- Define the durable entities, relationships, states, or concepts that shape the product. Use a diagram or table when it improves clarity. -->
 
 ## Positioning
+
+### Alternatives
+
+<!-- Identify realistic alternatives, including doing nothing or using a manual workflow. State what each alternative does well. -->
 
 ### Differentiators
 
@@ -37,7 +80,21 @@ The current capabilities and intended experience are described by the value prop
 
 ## Risks and Future
 
-No additional risks, open questions, roadmap commitments, or success criteria are currently documented.
+### Risks
+
+<!-- Record assumptions, technical constraints, adoption risks, or product risks that could materially affect success. -->
+
+### Open Questions
+
+<!-- Record unresolved product decisions. Remove an entry after its answer is incorporated into the appropriate canonical section. -->
+
+### Roadmap
+
+<!-- Describe the sequence of outcomes the project should pursue without hard-coding release numbers or dates. Remove an outcome once it ships and describe it in the canonical section that now owns it. -->
+
+### Success Criteria
+
+<!-- Describe the observable outcomes that would indicate the project is succeeding or failing. -->
 
 ## Marketing Copy
 
@@ -47,18 +104,22 @@ Ensure that only sponsors and recognized contributors have access to support.
 
 ### Elevator Pitch
 
-Sponsor Gated Support is a GitHub Action that helps project owners and contributors manage support requests (often referred to as "support tickets") in a way that encourages sponsorship and recognizes valuable work. It limits issue opening to users who sponsor the project author, appear as contributors, or are listed in an exempt file; everyone else receives a configurable message and their issue is automatically closed and locked. Only the issue labels you choose are gated (default: `support`), so bug reports and feature requests stay freely accessible. Setup takes three steps: add the action to your repository, configure secrets and variables, and let the workflow automate your issues.
+Sponsor Gated Support is a GitHub Action that helps project owners and contributors manage support requests (often referred to as "support tickets") in a way that encourages sponsorship and recognizes valuable work. It limits issue opening to users who sponsor the project author, appear as contributors, or are listed in an exempt file; everyone else receives a configurable message and their issue is automatically closed and locked. Only the issue labels you choose are gated (default: `support`), so bug reports and feature requests stay freely accessible. To set it up, add the action to your repository, configure secrets and variables, and let the workflow automate your issues.
 
 ### Key Features
 
-- **Sponsor-gated issue opening** - Checks the issue author against your live GitHub Sponsors list (fetched via the GraphQL API with pagination) and either posts a welcome message or posts a not-sponsor message, closes, and locks the issue.
-- **Contributor recognition** - Members, owners, contributors, and collaborators bypass the sponsorship requirement automatically based on GitHub's author association.
-- **Exempt file** - A newline-delimited list of usernames (default: `./SPONSOR_EXEMPT`) grants support access to anyone you choose, no sponsorship required.
-- **Label scoping** - Only issues carrying the labels in `ISSUE_LABELS` are gated, so you decide which request types require sponsorship.
-- **Sponsorship thresholds** - Require active sponsorships only (`SPONSOR_ACTIVE_ONLY`) and set a minimum monthly tier amount in cents (`SPONSOR_MINIMUM`).
-- **Comment moderation** - With `ISSUE_LIMIT_COMMENTER`, comments on gated issues from anyone other than the issue creator, members, owners, contributors, or collaborators are deleted.
-- **Lock on close** - With `ISSUE_LOCK_ON_CLOSE`, gated issues are locked as soon as they are closed.
-- **Customizable messaging** - Both the welcome message and the not-sponsor message are fully configurable workflow variables.
+- **Sponsor-gated issue opening** — Checks the issue author against your live GitHub Sponsors list (fetched via the GraphQL API with pagination) and either posts a welcome message or posts a not-sponsor message, closes, and locks the issue.
+- **Contributor recognition** — Members, owners, contributors, and collaborators bypass the sponsorship requirement automatically based on GitHub's author association.
+- **Exempt file** — A newline-delimited list of usernames (default: `./SPONSOR_EXEMPT`) grants support access to anyone you choose, no sponsorship required.
+- **Label scoping** — Only issues carrying the labels in `ISSUE_LABELS` are gated, so you decide which request types require sponsorship.
+- **Sponsorship thresholds** — Require active sponsorships only (`SPONSOR_ACTIVE_ONLY`) and set a minimum monthly tier amount in cents (`SPONSOR_MINIMUM`).
+- **Comment moderation** — With `ISSUE_LIMIT_COMMENTER`, comments on gated issues from anyone other than the issue creator, members, owners, contributors, or collaborators are deleted.
+- **Lock on close** — With `ISSUE_LOCK_ON_CLOSE`, gated issues are locked as soon as they are closed.
+- **Customizable messaging** — Both the welcome message and the not-sponsor message are fully configurable workflow variables.
+
+### Voice
+
+<!-- Record words, phrases, claims, or tones that product and documentation copy should use or avoid. -->
 
 ## Glossary
 
@@ -79,4 +140,8 @@ Sponsor Gated Support is a GitHub Action that helps project owners and contribut
 
 ## Additional Vision Notes
 
-No additional vision notes are currently documented.
+<!--
+Place genuinely project-specific vision material here under descriptive third-level headings.
+Do not create additional second-level sections. Prefer a canonical section above whenever one
+fits, and do not use this section as a duplicate backlog or implementation log.
+-->
