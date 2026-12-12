@@ -1,5 +1,12 @@
 # sponsor-gated-support
 
+## 2.0.16 - 2026-12-12
+
+### UPDATED
+- Documentation dependency `glob` to 15.0.3.
+- Nova 0.62.1 and `@cbnventures/docusaurus-preset-nova` 0.62.1, refreshing GitHub publish workflows, documentation conventions, and the 60-minute publish workflow timeout.
+- Runtime dependency `zod` to 4.6.7.
+
 ## 2.0.15 - 2026-12-09
 
 ### UPDATED
