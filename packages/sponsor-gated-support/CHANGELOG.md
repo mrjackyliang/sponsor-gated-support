@@ -1,5 +1,13 @@
 # sponsor-gated-support
 
+## 2.0.17 - 2026-12-16
+
+### UPDATED
+- Nova 0.65.0 and `@cbnventures/docusaurus-preset-nova` 0.65.0, refreshing the repository's Docker conventions.
+
+### ADDED
+- The documentation site now shows a CookieGate cookie consent banner.
+
 ## 2.0.16 - 2026-12-12
 
 ### UPDATED
