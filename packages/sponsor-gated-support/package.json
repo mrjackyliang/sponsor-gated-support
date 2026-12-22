@@ -1,6 +1,6 @@
 {
   "name": "sponsor-gated-support",
-  "version": "2.0.18",
+  "version": "2.0.19",
   "license": "MIT",
   "exports": {
     ".": {
@@ -21,7 +21,6 @@
     "check:types-source": "nova utility type-check --project tsconfig.json",
     "check:types-config": "nova utility type-check --project tsconfig.config.json",
     "check:types-tests": "nova utility type-check --project tsconfig.tests.json",
-    "check:test": "vitest run",
     "check:coverage": "vitest run --coverage",
     "build": "nova utility run-scripts --sequential --node-env production \"build:*\"",
     "build:reset": "shx rm -rf ./build",
@@ -34,7 +33,7 @@
   "dependencies": {
     "@actions/core": "1.10.1",
     "@actions/github": "6.0.0",
-    "@cbnventures/nova": "0.66.0",
+    "@cbnventures/nova": "0.70.0",
     "json-to-graphql-query": "2.3.0",
     "lodash": "4.18.1",
     "zod": "4.6.7"
