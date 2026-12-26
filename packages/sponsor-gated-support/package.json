@@ -1,6 +1,6 @@
 {
   "name": "sponsor-gated-support",
-  "version": "2.0.19",
+  "version": "2.0.20",
   "license": "MIT",
   "exports": {
     ".": {
@@ -33,7 +33,7 @@
   "dependencies": {
     "@actions/core": "1.10.1",
     "@actions/github": "6.0.0",
-    "@cbnventures/nova": "0.70.1",
+    "@cbnventures/nova": "0.70.2",
     "json-to-graphql-query": "2.3.0",
     "lodash": "4.18.1",
     "zod": "4.6.7"
