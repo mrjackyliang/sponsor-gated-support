@@ -1,5 +1,10 @@
 # sponsor-gated-support
 
+## 2.0.21 - 2027-01-01
+
+### UPDATED
+- Upgrade the Nova CLI and Docusaurus Preset Nova to 0.71.1.
+
 ## 2.0.20 - 2026-12-26
 
 ### UPDATED
