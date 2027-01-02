@@ -97,6 +97,19 @@ export type Lib_Github_Runner_GetContext_Returns = Context;
 export type Lib_Github_Runner_GetSponsors_Returns = Promise<Shared_Sponsor[]>;
 
 /**
+ * Lib - GitHub - Is Pull Request Comment Event.
+ *
+ * @since 2.0.22
+ */
+export type Lib_Github_Runner_IsPullRequestCommentEvent_Payload = unknown;
+
+export type Lib_Github_Runner_IsPullRequestCommentEvent_Returns = boolean;
+
+export type Lib_Github_Runner_IsPullRequestCommentEvent_Issue = unknown;
+
+export type Lib_Github_Runner_IsPullRequestCommentEvent_PullRequest = unknown;
+
+/**
  * Lib - GitHub -Lock Issue.
  *
  * @since 2.0.13

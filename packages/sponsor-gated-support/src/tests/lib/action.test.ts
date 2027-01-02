@@ -22,6 +22,7 @@ const fakeGithub = {
   deleteIssueComment: vi.fn(),
   getContext: vi.fn(),
   getSponsors: vi.fn(),
+  isPullRequestCommentEvent: vi.fn(),
   lockIssue: vi.fn(),
   parseIssueCommentEvent: vi.fn(),
   parseIssuesEvent: vi.fn(),

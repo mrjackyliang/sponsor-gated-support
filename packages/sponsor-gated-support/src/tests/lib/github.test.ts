@@ -599,3 +599,101 @@ describe('getSponsors', () => {
 
   return;
 });
+
+/**
+ * Tests - Lib - GitHub - Is Pull Request Comment Event.
+ *
+ * @since 2.0.22
+ */
+describe('isPullRequestCommentEvent', () => {
+  it.each([
+    'created',
+    'edited',
+    'deleted',
+  ])('detects %s pull request conversation comments', (action) => {
+    expect(new GithubAdapter(baseConfig).isPullRequestCommentEvent({
+      action,
+      issue: {
+        number: 123,
+        pull_request: { url: 'https://api.github.com/repos/owner/repo/pulls/123' },
+      },
+    })).toBe(true);
+
+    return;
+  });
+
+  it.each([
+    [
+      'regular issue',
+      {
+        action: 'created',
+        issue: { number: 42 },
+      },
+    ],
+    [
+      'missing issue',
+      { action: 'created' },
+    ],
+    [
+      'null payload',
+      null,
+    ],
+    [
+      'array payload',
+      [],
+    ],
+    [
+      'null pull_request',
+      {
+        action: 'created',
+        issue: {
+          number: 42,
+          pull_request: null,
+        },
+      },
+    ],
+    [
+      'undefined pull_request',
+      {
+        action: 'created',
+        issue: {
+          number: 42,
+          pull_request: undefined,
+        },
+      },
+    ],
+    [
+      'string pull_request',
+      {
+        action: 'created',
+        issue: {
+          number: 42,
+          pull_request: 'https://api.github.com/repos/owner/repo/pulls/42',
+        },
+      },
+    ],
+    [
+      'array pull_request',
+      {
+        action: 'created',
+        issue: {
+          number: 42,
+          pull_request: [],
+        },
+      },
+    ],
+    [
+      'inherited pull_request',
+      {
+        action: 'created',
+        issue: Object.assign(Object.create({ pull_request: { url: 'https://api.github.com/repos/owner/repo/pulls/42' } }), { number: 42 }),
+      },
+    ],
+  ])('returns false for %s', (_label, payload) => {
+    expect(new GithubAdapter(baseConfig).isPullRequestCommentEvent(payload)).toBe(false);
+
+    return;
+  });
+
+  return;
+});

@@ -155,7 +155,7 @@ In production every setting arrives as an action input through the workflow `wit
 - Keep every GitHub call behind the adapter. Octokit, GraphQL, the workflow context, and webhook payload fields such as `author_association` or `node_id` belong only in `src/lib/github.ts` (exported as `Runner`, imported as `GithubAdapter`); core modules receive project-owned types from `src/types/shared.d.ts` and the adapter through its `Shared_GithubAdapter` shape, so tests pass a fake instead of mocking `@actions/github`.
 - Build GraphQL operations as objects with `json-to-graphql-query`.
 - Set the `result` output on every exit path of an event handler, including skips and failures.
-- Guard early so runner resources aren't wasted: fail with `core.setFailed()` and `result: false` on unsupported actions and disabled settings, and skip with `core.info()` and `result: true` when the issue lacks wanted labels (likewise for insider comments and already-locked issues).
+- Guard early so runner resources aren't wasted: fail with `core.setFailed()` and `result: false` on unsupported actions and disabled settings, and skip with `core.info()` and `result: true` for `issue_comment` events on pull request conversations (before sponsor lookups) or when the issue lacks wanted labels (likewise for insider comments and already-locked issues).
 
 **Don't:**
 - Don't edit anything under a `build/` folder by hand; it is build output and is regenerated on the next build.

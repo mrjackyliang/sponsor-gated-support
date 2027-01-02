@@ -35,6 +35,18 @@ export async function runAction(): Run_RunAction_Returns {
 
     const github: Run_RunAction_Github = new GithubAdapter(config);
     const context: Run_RunAction_Context = github.getContext();
+
+    if (
+      context['eventName'] === 'issue_comment'
+      && github.isPullRequestCommentEvent(context['payload']) === true
+    ) {
+      core.info('Skipping "issue_comment" action for a pull request conversation');
+
+      core.setOutput('result', true);
+
+      return;
+    }
+
     const sponsorsGitHub: Run_RunAction_SponsorsGitHub = await github.getSponsors();
     const sponsorsExempt: Run_RunAction_SponsorsExempt = getSponsorsExempt(config);
     const sponsors: Run_RunAction_Sponsors = [

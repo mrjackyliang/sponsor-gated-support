@@ -1,5 +1,10 @@
 # sponsor-gated-support
 
+## 2.0.22 - 2027-01-02
+
+### FIXED
+- Skip issue_comment events on pull request conversations before sponsor lookups and issue moderation, returning result as true.
+
 ## 2.0.21 - 2027-01-01
 
 ### UPDATED

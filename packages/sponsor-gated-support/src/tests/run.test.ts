@@ -18,6 +18,7 @@ const fakeGithub = vi.hoisted(() => ({
   deleteIssueComment: vi.fn(),
   getContext: vi.fn(),
   getSponsors: vi.fn(),
+  isPullRequestCommentEvent: vi.fn(),
   lockIssue: vi.fn(),
   parseIssueCommentEvent: vi.fn(),
   parseIssuesEvent: vi.fn(),
@@ -65,7 +66,10 @@ const baseConfig = {
 
 const baseCommentContext = {
   eventName: 'issue_comment',
-  payload: { action: 'created' },
+  payload: {
+    action: 'created',
+    issue: { number: 42 },
+  },
 };
 
 const baseIssuesContext = {
@@ -85,6 +89,8 @@ beforeEach(() => {
   fakeGithub['getContext'].mockReturnValue(baseCommentContext);
 
   fakeGithub['getSponsors'].mockResolvedValue([]);
+
+  fakeGithub['isPullRequestCommentEvent'].mockReturnValue(false);
 
   fakeGithub['parseIssueCommentEvent'].mockReturnValue(parsedCommentEvent);
 
@@ -123,6 +129,49 @@ describe('runAction', () => {
     );
 
     expect(issuesAction).not.toHaveBeenCalled();
+
+    return;
+  });
+
+  it.each([
+    'created',
+    'edited',
+    'deleted',
+  ])('skips %s pull request conversation comments before issue moderation', async (action) => {
+    fakeGithub['getContext'].mockReturnValue({
+      eventName: 'issue_comment',
+      payload: {
+        action,
+        issue: {
+          number: 123,
+          pull_request: { url: 'https://api.github.com/repos/owner/repo/pulls/123' },
+        },
+      },
+    });
+
+    fakeGithub['isPullRequestCommentEvent'].mockReturnValue(true);
+
+    await runAction();
+
+    expect(fakeGithub['isPullRequestCommentEvent']).toHaveBeenCalledWith({
+      action,
+      issue: {
+        number: 123,
+        pull_request: { url: 'https://api.github.com/repos/owner/repo/pulls/123' },
+      },
+    });
+
+    expect(issueCommentAction).not.toHaveBeenCalled();
+
+    expect(fakeGithub['parseIssueCommentEvent']).not.toHaveBeenCalled();
+
+    expect(fakeGithub['getSponsors']).not.toHaveBeenCalled();
+
+    expect(getSponsorsExempt).not.toHaveBeenCalled();
+
+    expect(core.setFailed).not.toHaveBeenCalled();
+
+    expect(core.setOutput).toHaveBeenCalledWith('result', true);
 
     return;
   });

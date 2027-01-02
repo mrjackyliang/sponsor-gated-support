@@ -30,6 +30,10 @@ import type {
   Lib_Github_Runner_FetchSponsors_Sponsorships,
   Lib_Github_Runner_GetContext_Returns,
   Lib_Github_Runner_GetSponsors_Returns,
+  Lib_Github_Runner_IsPullRequestCommentEvent_Issue,
+  Lib_Github_Runner_IsPullRequestCommentEvent_Payload,
+  Lib_Github_Runner_IsPullRequestCommentEvent_PullRequest,
+  Lib_Github_Runner_IsPullRequestCommentEvent_Returns,
   Lib_Github_Runner_LockIssue_IssueId,
   Lib_Github_Runner_LockIssue_Returns,
   Lib_Github_Runner_ParseIssueCommentEvent_Data,
@@ -201,6 +205,46 @@ export class Runner {
    */
   public async getSponsors(): Lib_Github_Runner_GetSponsors_Returns {
     return this.fetchSponsors(null, []);
+  }
+
+  /**
+   * Lib - GitHub - Is Pull Request Comment Event.
+   *
+   * Reports whether an "issue_comment" webhook payload belongs to a pull
+   * request conversation by requiring an own, non-null object pull_request marker.
+   *
+   * @param {Lib_Github_Runner_IsPullRequestCommentEvent_Payload} payload - Payload.
+   *
+   * @returns {Lib_Github_Runner_IsPullRequestCommentEvent_Returns}
+   *
+   * @since 2.0.22
+   */
+  public isPullRequestCommentEvent(payload: Lib_Github_Runner_IsPullRequestCommentEvent_Payload): Lib_Github_Runner_IsPullRequestCommentEvent_Returns {
+    if (
+      typeof payload !== 'object'
+      || payload === null
+      || Array.isArray(payload) === true
+      || Object.hasOwn(payload, 'issue') === false
+    ) {
+      return false;
+    }
+
+    const issue: Lib_Github_Runner_IsPullRequestCommentEvent_Issue = Reflect.get(payload, 'issue');
+
+    if (
+      typeof issue !== 'object'
+      || issue === null
+      || Array.isArray(issue) === true
+      || Object.hasOwn(issue, 'pull_request') === false
+    ) {
+      return false;
+    }
+
+    const pullRequest: Lib_Github_Runner_IsPullRequestCommentEvent_PullRequest = Reflect.get(issue, 'pull_request');
+
+    return typeof pullRequest === 'object'
+      && pullRequest !== null
+      && Array.isArray(pullRequest) === false;
   }
 
   /**

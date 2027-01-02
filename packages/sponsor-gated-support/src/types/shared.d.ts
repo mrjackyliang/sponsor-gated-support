@@ -20,6 +20,8 @@ export type Shared_GithubAdapter_GetContext = () => Shared_WorkflowContext;
 
 export type Shared_GithubAdapter_GetSponsors = () => Promise<Shared_Sponsor[]>;
 
+export type Shared_GithubAdapter_IsPullRequestCommentEvent = (payload: unknown) => boolean;
+
 export type Shared_GithubAdapter_LockIssue = (issueId: string) => Promise<void>;
 
 export type Shared_GithubAdapter_ParseIssueCommentEvent = (payload: unknown) => Shared_ParsedIssueCommentEvent;
@@ -32,6 +34,7 @@ export type Shared_GithubAdapter = {
   deleteIssueComment: Shared_GithubAdapter_DeleteIssueComment;
   getContext: Shared_GithubAdapter_GetContext;
   getSponsors: Shared_GithubAdapter_GetSponsors;
+  isPullRequestCommentEvent: Shared_GithubAdapter_IsPullRequestCommentEvent;
   lockIssue: Shared_GithubAdapter_LockIssue;
   parseIssueCommentEvent: Shared_GithubAdapter_ParseIssueCommentEvent;
   parseIssuesEvent: Shared_GithubAdapter_ParseIssuesEvent;
