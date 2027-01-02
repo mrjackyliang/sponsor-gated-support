@@ -58496,6 +58496,25 @@ class Runner {
     async getSponsors() {
         return this.fetchSponsors(null, []);
     }
+    isPullRequestCommentEvent(payload) {
+        if (typeof payload !== 'object'
+            || payload === null
+            || Array.isArray(payload) === true
+            || Object.hasOwn(payload, 'issue') === false) {
+            return false;
+        }
+        const issue = Reflect.get(payload, 'issue');
+        if (typeof issue !== 'object'
+            || issue === null
+            || Array.isArray(issue) === true
+            || Object.hasOwn(issue, 'pull_request') === false) {
+            return false;
+        }
+        const pullRequest = Reflect.get(issue, 'pull_request');
+        return typeof pullRequest === 'object'
+            && pullRequest !== null
+            && Array.isArray(pullRequest) === false;
+    }
     async lockIssue(issueId) {
         await github.getOctokit(this.#config['githubWorkflowToken']).graphql((0,lib.jsonToGraphQLQuery)({
             mutation: {
@@ -58719,6 +58738,12 @@ async function runAction() {
         lib_core.setSecret(config['githubWorkflowToken']);
         const github = new Runner(config);
         const context = github.getContext();
+        if (context['eventName'] === 'issue_comment'
+            && github.isPullRequestCommentEvent(context['payload']) === true) {
+            lib_core.info('Skipping "issue_comment" action for a pull request conversation');
+            lib_core.setOutput('result', true);
+            return;
+        }
         const sponsorsGitHub = await github.getSponsors();
         const sponsorsExempt = getSponsorsExempt(config);
         const sponsors = [
